@@ -676,6 +676,32 @@ decode QUADRANT default Unknown::unknown() {
             }
         }
 
+        0x02: decode FUNCT3 {
+            format CLoad {
+                0x0: clb({{
+                    Rd_sd = Mem_sb;
+                }});
+                0x1: clh({{
+                    Rd_sd = Mem_sh;
+                }});
+                0x2: clw({{
+                    Rd_sd = Mem_sw;
+                }});
+                0x3: cld({{
+                    Rd_sd = Mem_sd;
+                }});
+                0x4: clbu({{
+                    Rd = Mem_ub;
+                }});
+                0x5: clhu({{
+                    Rd = Mem_uh;
+                }});
+                0x6: clwu({{
+                    Rd = Mem_uw;
+                }});
+            }
+        }
+
         0x03: decode FUNCT3 {
             format FenceOp {
                 0x0: fence({{
@@ -1012,6 +1038,23 @@ decode QUADRANT default Unknown::unknown() {
                 }}, {{
                     EA = Rs1 + Vs2_ud[vs2ElemIdx] + vmi.offset;
                 }}, inst_flags=VectorIndexedStoreOp);
+            }
+        }
+
+        0x0a: decode FUNCT3 {
+            format CStore {
+                0x0: csb({{
+                    Mem_ub = Rs2_ub;
+                }}, inst_flags=[IsSplitStoreAddr, IsOper8]);
+                0x1: csh({{
+                    Mem_uh = Rs2_uh;
+                }}, inst_flags=[IsSplitStoreAddr, IsOper16]);
+                0x2: csw({{
+                    Mem_uw = Rs2_uw;
+                }}, inst_flags=[IsSplitStoreAddr, IsOper32]);
+                0x3: csd({{
+                    Mem_ud = Rs2_ud;
+                }}, inst_flags=[IsSplitStoreAddr, IsOper64]);
             }
         }
 
