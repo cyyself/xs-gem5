@@ -873,6 +873,7 @@ Execute::doInstCommitAccounting(MinorDynInstPtr inst)
     {
         thread->numInst++;
         thread->threadStats.numInsts++;
+        thread->threadStats.lastCommitPC = inst->pc->instAddr();
         cpu.stats.numInsts++;
 
         /* Act on events related to instruction counts */

@@ -1367,6 +1367,7 @@ CPU::instDone(ThreadID tid, const DynInstPtr &inst)
     if (!inst->isMicroop() || inst->isLastMicroop()) {
         thread[tid]->numInst++;
         thread[tid]->threadStats.numInsts++;
+        thread[tid]->threadStats.lastCommitPC = inst->pcState().instAddr();
         cpuStats.committedInsts[tid]++;
         ipc_r++;
         cpi_r.roll(1);
